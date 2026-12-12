@@ -1,0 +1,6 @@
+{
+  "name": "unrig-frontend",
+  "private": true,
+  "description": "UNRIG storefront. Edit modules in assets/js, then run: npm run build",
+  "scripts": { "build": "node tools/bundle.mjs" }
+}

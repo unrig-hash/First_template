@@ -1,0 +1,11 @@
+/*
+Theme Name:   UNRIG
+Description:  UNRIG storefront theme: performance-led fitness brand, WooCommerce-ready. Pair it with the "UNRIG Core" plugin for discounts, referrals, signups and the pre-launch switch.
+Author:       UNRIG
+Version:      1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain:  unrig
+License:      Proprietary
+*/
+/* All styling lives in assets/css/ (loaded in order by functions.php). This file only identifies the theme to WordPress. */

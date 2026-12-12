@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- viewport-fit=cover lets the layout use the full screen on notched phones; CSS adds safe-area padding -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNRIG | Break the standard</title>
+<meta name="description" content="UNRIG is a performance-led fitness brand: lifting straps, wrist wraps, yoga mats and shaker bottles. Join the Founding Crew.">
+<meta property="og:title" content="UNRIG | Break the standard">
+<meta property="og:description" content="Performance-led training gear. Join the Founding Crew.">
+<meta property="og:image" content="assets/img/og-share.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='middle' font-family='Barlow Condensed, Arial, sans-serif' font-size='28' font-style='italic' font-weight='800'%3E%3Ctspan fill='%23ffffff'%3EU%3C/tspan%3E%3Ctspan fill='%23E32636'%3ER%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Styles are layered: keep this order. See the comment at the top of each file. -->
+<link rel="stylesheet" href="assets/css/01-base.css">
+<link rel="stylesheet" href="assets/css/02-header.css">
+<link rel="stylesheet" href="assets/css/03-hero.css">
+<link rel="stylesheet" href="assets/css/04-sections-cards.css">
+<link rel="stylesheet" href="assets/css/05-pages.css">
+<link rel="stylesheet" href="assets/css/06-rewards.css">
+<link rel="stylesheet" href="assets/css/07-features.css">
+<link rel="stylesheet" href="assets/css/08-commerce.css">
+</head>
+<body>
+
+<!-- Top message strip: messages are set in assets/js/config.js (bannerMessages) and rotated by features/banner.js -->
+<div class="util" id="strip" role="region" aria-label="Announcements" aria-live="off"><p class="m" id="m"></p></div>
+
+<!-- Header: logo, search, My list, cart, Founding Crew button, category bar (filled by features/header.js) -->
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#" aria-label="UNRIG home"><img src="assets/img/logo-mark-sm.png" alt="UNRIG" width="360" height="68"></a>
+    <form class="search" role="search" id="sf" autocomplete="off">
+      <input id="q" type="search" placeholder="Search UNRIG gear" aria-label="Search UNRIG gear" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <button class="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <div class="sug" id="sug" role="listbox" hidden></div>
+    </form>
+    <div class="nav-cta">
+      <a class="mylist" href="#my-list" aria-label="My list, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg><span class="lbl">My list</span><b id="lc" hidden>0</b></a>
+      <button class="cartbtn" type="button" id="cartbtn" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cc" hidden>0</b></button>
+      <a class="btn" href="#early-access"><span><span class="lg">Founding Crew</span><span class="sm">Join</span></span></a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Shop"><div class="wrap" id="catnav"></div></nav>
+</header>
+
+<main id="main">
+  <!-- HOME: static markup (fast to load, readable by search engines). Product grids are filled by views/home.js -->
+  <div id="home">
+    <section class="hero">
+      <div class="bg"><img src="assets/img/st-hand.jpg" alt="Hand gripping a barbell with an UNRIG lifting strap" fetchpriority="high"></div>
+      <span class="slash" aria-hidden="true"></span>
+      <div class="in">
+        <h1 class="d">Break the<br>standard.</h1>
+        <p>The first drop is straps, wrist wraps, yoga mats and shaker bottles.</p>
+        <div class="cta"><a class="btn" href="#collection"><span>Explore the Collection</span></a><a class="btn ghost" href="#early-access"><span>Join the Crew</span></a></div>
+      </div>
+    </section>
+    <section class="sec" id="first"><div class="wrap"><div class="head"><h2 class="d">First drop</h2><p>Launching first.</p></div><div class="grid" id="g1"></div></div></section>
+    <section class="sec dark" id="soon"><div class="wrap"><div class="head"><h2 class="d">Coming soon</h2><p>Next in line.</p></div><div class="grid soon" id="g2"></div></div></section>
+    <section class="access" id="access"><div class="wrap">
+      <div><h2 class="d">Join the Founding Crew.</h2><p class="offer">20% off your first order. Earn 10% for every friend who buys.</p></div>
+      <div>
+        <form class="f" id="home-signup" data-signup data-source="home" data-redirect="#crew" novalidate>
+          <div class="r"><label class="sr" for="em">Email address</label><input id="em" name="email" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit"><span>Notify me</span></button></div>
+          <label class="cons"><input type="checkbox" name="consent" required><span>I agree to receive UNRIG launch emails. I can unsubscribe at any time.</span></label>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+        <a class="alink" href="#crew">See how rewards work</a>
+      </div>
+    </div></section>
+  </div>
+  <!-- ALL OTHER PAGES render here (see views/) -->
+  <div id="view" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/logo-mark-sm.png" alt="UNRIG" width="360" height="68">
+    </div>
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <nav aria-label="Footer navigation">
+        <a href="#collection">Collection</a>
+        <a href="#early-access">Founding Crew</a>
+        <a href="#crew">Rewards</a>
+      </nav>
+    </div>
+    <div class="footer-col">
+      <h3>Support</h3>
+      <nav aria-label="Support links">
+        <a href="#faq">FAQs</a>
+        <a href="#shipping">Shipping</a>
+        <a href="#returns">Returns</a>
+      </nav>
+    </div>
+    <div class="footer-col footer-contact">
+      <h3>Contact us</h3>
+      <a href="mailto:hello@unrig.com">hello@unrig.com</a>
+      <a href="tel:+15551234567">+1 (555) 123-4567</a>
+      <span>123 Bell St, Sydney NSW</span>
+    </div>
+  </div>
+  <div class="wrap footer-meta">
+    <span>© 2026 UNRIG</span>
+    <span>All rights reserved.</span>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+  </div>
+</footer>
+
+<!-- Overlays: My list toast (left), cart drawer (right). Content is written by features/wishlist.js and features/cartUi.js -->
+<aside class="side" id="side" role="status" aria-live="polite" hidden></aside>
+<div class="ov" id="ov" hidden></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Cart" hidden></aside>
+
+<noscript><p style="padding:24px;text-align:center">UNRIG needs JavaScript to browse the shop.</p></noscript>
+<!-- site-settings.js: settings you can edit without rebuilding. app.bundle.js: the whole app as one classic script
+     (works when index.html is opened by double-click; built from assets/js/ by "npm run build"). -->
+<script src="site-settings.js"></script>
+<script src="assets/js/app.bundle.js" defer></script>
+</body>
+</html>

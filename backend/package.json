@@ -1,0 +1,12 @@
+{
+  "name": "unrig-backend",
+  "version": "1.0.0",
+  "description": "UNRIG order API: products, quotes with server-side discount rules, orders, signups and referral credits. Zero npm dependencies.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning db/seed.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.js\""
+  }
+}

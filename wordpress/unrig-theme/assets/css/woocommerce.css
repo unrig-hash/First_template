@@ -1,0 +1,58 @@
+/* woocommerce.css
+   Restyles WooCommerce's default markup (single product, cart, checkout, notices) with the UNRIG look,
+   using the design tokens from 01-base.css (--red, --fg, --line, --soft ...). Loaded last. */
+
+.woocommerce-breadcrumb { font-size: .9rem; color: var(--mute); padding: 20px 0 8px; }
+.woocommerce-breadcrumb a { text-decoration: none; }
+.woocommerce-products-header__title, .woocommerce h1.page-title, h1.entry-title, .product_title {
+  font-family: var(--d); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: .9;
+}
+.woocommerce-products-header__title { font-size: clamp(2.4rem, 6vw, 4.4rem); margin: 8px 0 24px; }
+
+/* ---- single product: gallery left, summary right ---- */
+.woocommerce div.product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
+.woocommerce div.product > .related, .woocommerce div.product > .upsells, .woocommerce div.product > .woocommerce-tabs { grid-column: 1 / -1; }
+.woocommerce div.product div.images { margin: 0; width: 100%; float: none; }
+.woocommerce div.product div.summary { margin: 0; width: 100%; float: none; display: flex; flex-direction: column; gap: 14px; }
+.product_title { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 0; }
+.woocommerce div.product p.price, .woocommerce div.product span.price { font-family: var(--d); font-style: italic; font-weight: 800; font-size: 2.4rem; color: var(--fg); }
+.woocommerce div.product p.price del { color: var(--mute); font-size: 1.4rem; }
+.woocommerce-product-details__short-description { color: var(--mute); }
+@media (max-width: 820px) { .woocommerce div.product { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- buttons: same slanted brand button ---- */
+.woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce #respond input#submit,
+.single_add_to_cart_button, .wc-block-components-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border: 2px solid var(--red);
+  border-radius: 0; background: var(--red); color: #fff; font: italic 800 1.1rem/1 var(--d); letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+}
+.woocommerce a.button:hover, .woocommerce button.button:hover, .single_add_to_cart_button:hover { background: #fff; color: var(--red); }
+.woocommerce a.button.alt, .woocommerce button.button.alt { background: var(--red); }
+
+/* ---- quantity + variation pickers ---- */
+.woocommerce .quantity .qty { min-height: 48px; width: 76px; border: 2px solid var(--fg); border-radius: 0; text-align: center; font-weight: 700; }
+.woocommerce div.product form.cart .variations select, .woocommerce form .form-row input.input-text, .woocommerce form .form-row textarea, .woocommerce form .form-row select {
+  min-height: 48px; padding: 0 12px; border: 2px solid var(--fg); border-radius: 0; font: 500 1rem var(--t); background: var(--bg); color: var(--fg);
+}
+.woocommerce form .form-row label { font-weight: 600; }
+.woocommerce form .form-row.woocommerce-invalid input.input-text { border-color: var(--red); background: #fff4f4; }
+
+/* ---- cart + checkout tables ---- */
+.woocommerce table.shop_table { border: 0; border-collapse: collapse; width: 100%; }
+.woocommerce table.shop_table th, .woocommerce table.shop_table td { padding: 14px 10px; border: 0; border-bottom: 1px solid var(--line); }
+.woocommerce-cart table.cart img { width: 72px; height: 72px; object-fit: cover; background: #000; }
+.woocommerce .cart_totals, .woocommerce-checkout-review-order { background: var(--soft); padding: 22px; border-top: 6px solid var(--red); }
+.woocommerce .cart_totals h2, #order_review_heading, .woocommerce-billing-fields h3, .woocommerce-shipping-fields h3 { font-family: var(--d); font-style: italic; font-weight: 800; text-transform: uppercase; }
+.woocommerce-cart-form .fee th, .woocommerce-checkout-review-order-table .fee th, .woocommerce-checkout-review-order-table .fee td { color: var(--red); }
+.free { color: var(--red); }
+.woocommerce-shipping-methods label s { color: var(--mute); }
+
+/* ---- messages ---- */
+.woocommerce-message, .woocommerce-info, .woocommerce-error { margin: 0 0 20px; padding: 14px 18px; border: 0; border-left: 6px solid var(--red); background: var(--soft); list-style: none; }
+.woocommerce-message::before, .woocommerce-info::before, .woocommerce-error::before { display: none; }
+
+a.cartbtn { text-decoration: none; }
+.screen-reader-text { position: absolute; left: -9999px; }
+.screen-reader-text:focus { left: 8px; top: 8px; background: #fff; color: #000; padding: 8px 12px; z-index: 9999; }
+.prose { max-width: 820px; }
